@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TASKLY - Smart Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+        <h1>✦ TASKLY</h1>
+        <p>Your tasks, your progress, your success.</p>
+
+        <div class="auth-tabs">
+            <button id="loginTab" class="active">Login</button>
+            <button id="signupTab">Sign Up</button>
+        </div>
+
+        <form id="authForm">
+            <input id="authName" type="text" placeholder="Your name" style="display:none;">
+            <input id="authEmail" type="email" placeholder="Email address" required>
+            <input id="authPassword" type="password" placeholder="Password" required minlength="6">
+            <button type="submit" id="authSubmit">Login</button>
+        </form>
+
+        <p id="authMessage"></p>
+    </div>
+</div>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">TASKLY<span>.</span></h2>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <button class="nav-btn active" data-view="dashboard">▦ Dashboard</button>
+            <button class="nav-btn" data-view="tasks">✓ My Tasks</button>
+            <button class="nav-btn" data-view="calendar">▦ Calendar</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay focused.</p>
+            <p>Make every day count ✨</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="todayDate"></p>
+            </div>
+
+            <div class="profile">PM</div>
+
+        </header>
+
+
+        <!-- DASHBOARD VIEW -->
+
+        <section id="dashboardView" class="view">
+
+            <div class="welcome">
+                <div>
+                    <h2 id="greeting">Good Morning!</h2>
+                    <p>Let's make today productive.</p>
+                </div>
+
+                <button class="primary-btn" id="openTaskForm">
+                    + Add New Task
+                </button>
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <span>All your tasks</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                    <span>Tasks finished</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                    <span>Tasks remaining</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Overdue</p>
+                    <h2 id="overdueTasks">0</h2>
+                    <span>Past deadlines</span>
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-card">
+
+                <div>
+                    <h2>Your Daily Progress</h2>
+                    <p>Every small step counts. Keep going!</p>
+                    <h1 id="progressText">0% Completed</h1>
+                </div>
+
+                <div class="progress-circle" id="progressCircle">
+                    0%
+                </div>
+
+            </div>
+
+
+            <!-- TASK AREA -->
+
+            <div class="task-area">
+
+                <div class="section-heading">
+                    <h2>My Tasks</h2>
+                    <button class="text-btn" data-view="tasks">View All →</button>
+                </div>
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search your tasks..."
+                    >
+
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALL TASKS VIEW -->
+
+        <section id="tasksView" class="view hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Tasks</h2>
+                    <p>Manage everything in one place.</p>
+                </div>
+
+                <button class="primary-btn" id="openTaskForm2">
+                    + Add Task
+                </button>
+            </div>
+
+            <div id="allTaskList" class="task-list"></div>
+
+        </section>
+
+
+        <!-- CALENDAR VIEW -->
+
+        <section id="calendarView" class="view hidden">
+
+            <h2>Upcoming Deadlines</h2>
+            <p class="subtitle">Your tasks organised by due date.</p>
+
+            <div id="calendarList" class="calendar-list"></div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT TASK POPUP -->
+
+<div class="modal hidden" id="taskModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add New Task</h2>
+            <button id="closeModal" class="close-btn">×</button>
+        </div>
+
+        <form id="taskForm">
+
+            <label>Task Name</label>
+            <input
+                type="text"
+                id="taskName"
+                placeholder="Enter task name"
+                required
+            >
+
+            <label>Description</label>
+            <textarea
+                id="taskDescription"
+                placeholder="Enter task details"
+            ></textarea>
+
+            <label>Category</label>
+            <select id="taskCategory">
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Priority</label>
+            <select id="taskPriority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+            </select>
+
+            <label>Due Date</label>
+            <input type="date" id="taskDate">
+
+            <button type="submit" class="primary-btn full-btn">
+                Save Task
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
